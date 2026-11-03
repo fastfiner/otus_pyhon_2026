@@ -23,7 +23,7 @@ def test_catalog_page_elements(driver, base_url):
 
 def test_product_page_elements(driver, base_url):
     catalog = CatalogPage(driver, base_url)
-    catalog.open_catalog()
+    catalog.open()
     catalog.click_first_product()
     product = ProductPage(driver, base_url)
     product.check_elements()

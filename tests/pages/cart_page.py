@@ -6,8 +6,11 @@ class CartPage(BasePage):
     CART_ITEMS = (By.CSS_SELECTOR, ".cart-item")
     PRODUCT_NAME = (By.CSS_SELECTOR, ".product-name")
 
-    def open_cart(self):
-        self.open("/cart?action=show")
+    def __init__(self, driver, base_url):
+        super().__init__(driver, base_url, path="/cart?action=show")
+        
+    def check_elements(self):
+        self.is_visible(self.CART_ITEMS)
 
     def get_items_count(self):
         return len(self.driver.find_elements(*self.CART_ITEMS))
