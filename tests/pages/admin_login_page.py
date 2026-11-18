@@ -12,9 +12,10 @@ class AdminLoginPage(BasePage):
     LOGO = (By.CSS_SELECTOR, "img[alt='PrestaShop']")
     FORGOT_PASSWORD = (By.ID, "forgot-password-link")
     DASHBOARD = (By.CSS_SELECTOR, "h1.page-title")
+    ADMIN_PATH = "/#/en/back"
 
     def open_admin(self):
-        self.driver.get("https://demo.prestashop.com/#/en/back")
+        self.open()
         iframe = self.wait.until(
             EC.presence_of_element_located((By.ID, "framelive"))
         )
